@@ -1,6 +1,6 @@
 #!/usr/bin/env bun
 import plugin from "bun-plugin-tailwind";
-import { existsSync } from "fs";
+import { cpSync, existsSync } from "fs";
 import { rm } from "fs/promises";
 import path from "path";
 
@@ -136,6 +136,11 @@ const result = await Bun.build({
 });
 
 const end = performance.now();
+
+const cwd = process.cwd();
+cpSync(path.join(cwd, "locales"), path.join(outdir, "locales"), { recursive: true });
+cpSync(path.join(cwd, "public", "images"), path.join(outdir, "images"), { recursive: true });
+console.log("📁 Copied locales/ and public/images/ to output directory\n");
 
 const outputTable = result.outputs.map(output => ({
   File: path.relative(process.cwd(), output.path),
