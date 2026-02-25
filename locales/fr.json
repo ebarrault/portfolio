@@ -1,0 +1,82 @@
+{
+  "nav": {
+    "home": "Accueil",
+    "about": "À propos",
+    "skills": "Compétences",
+    "experience": "Expérience",
+    "projects": "Projets",
+    "contact": "Contact"
+  },
+  "hero": {
+    "subtitle": "Développeur Web",
+    "subtitle2": "Full Stack",
+    "cta": "Me contacter"
+  },
+  "about": {
+    "title": "À propos de moi",
+    "paragraph1": "Passionné par le <span class=\"font-semibold text-orange-600 dark:text-blue-400 transition-colors duration-300\">développement web</span> et le <span class=\"font-semibold text-amber-600 dark:text-purple-400 transition-colors duration-300\">design</span>, je crée des expériences numériques modernes et intuitives.",
+    "paragraph2": "Avec une expertise en développement <span class=\"font-semibold\">front-end</span> et <span class=\"font-semibold\">back-end</span>, je transforme les idées en solutions web performantes et élégantes.",
+    "paragraph3": "Mon approche combine <span class=\"italic text-amber-700 dark:text-pink-400 transition-colors duration-300\">créativité</span> et <span class=\"italic text-orange-600 dark:text-blue-400 transition-colors duration-300\">rigueur technique</span> pour livrer des projets qui répondent aux besoins des utilisateurs tout en respectant les meilleures pratiques du développement web."
+  },
+  "skills": {
+    "title": "Mes compétences",
+    "languages": {
+      "title": "Langages de programmation",
+      "description": "Maîtrise de plusieurs langages de programmation pour développer des applications robustes et performantes."
+    },
+    "frontend": {
+      "title": "Front-end",
+      "description": "Création d'interfaces utilisateur modernes et réactives avec les dernières technologies front-end."
+    },
+    "backend": {
+      "title": "Back-end & Frameworks",
+      "description": "Développement d'architectures serveur robustes et scalables avec des frameworks modernes."
+    },
+    "tools": {
+      "title": "Outils & Infrastructure",
+      "description": "Outils de versionning et environnements Microsoft."
+    },
+    "database": {
+      "title": "Bases de données",
+      "description": "Gestion et optimisation de bases de données relationnelles pour des applications performantes."
+    }
+  },
+  "experience": {
+    "title": "Expérience",
+    "axione": {
+      "period": "Juillet – Août 2024",
+      "address": "9 Bd Lucien Favre, 64000 Pau",
+      "description": "Développement de l'application GDD (Gestion des Droits)",
+      "tech": "Oracle Apex, CSS, JavaScript, HTML"
+    },
+    "milestone": {
+      "period": "Septembre 2025 – en cours",
+      "address": "45 Av du Président JF Kennedy, 64200 Biarritz",
+      "role": "Développeur Full Stack",
+      "projectLabel": "Projet en cours : Book in Progress",
+      "viewProject": "Voir le projet"
+    }
+  },
+  "projects": {
+    "title": "Projets",
+    "bookInProgress": {
+      "name": "Book in Progress",
+      "description": "Application web en cours de développement au sein du Groupe Milestone.",
+      "viewProject": "Voir le projet"
+    }
+  },
+  "contact": {
+    "title": "Contactez-moi",
+    "intro": "Une question ? Un projet ? N'hésitez pas à me contacter !",
+    "name": "Nom",
+    "email": "Email",
+    "message": "Message",
+    "namePlaceholder": "Votre nom",
+    "emailPlaceholder": "votre@email.com",
+    "messagePlaceholder": "Votre message...",
+    "submit": "Envoyer le message"
+  },
+  "footer": {
+    "copyright": "© 2025 Erwan. Tous droits réservés."
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "skills": "Skills",
+    "experience": "Experience",
+    "projects": "Projects",
+    "contact": "Contact"
+  },
+  "hero": {
+    "subtitle": "Web Developer",
+    "subtitle2": "Full Stack",
+    "cta": "Contact me"
+  },
+  "about": {
+    "title": "About me",
+    "paragraph1": "Passionate about <span class=\"font-semibold text-orange-600 dark:text-blue-400 transition-colors duration-300\">web development</span> and <span class=\"font-semibold text-amber-600 dark:text-purple-400 transition-colors duration-300\">design</span>, I create modern and intuitive digital experiences.",
+    "paragraph2": "With expertise in <span class=\"font-semibold\">front-end</span> and <span class=\"font-semibold\">back-end</span> development, I turn ideas into performant and elegant web solutions.",
+    "paragraph3": "My approach combines <span class=\"italic text-amber-700 dark:text-pink-400 transition-colors duration-300\">creativity</span> and <span class=\"italic text-orange-600 dark:text-blue-400 transition-colors duration-300\">technical rigor</span> to deliver projects that meet user needs while following web development best practices."
+  },
+  "skills": {
+    "title": "My skills",
+    "languages": {
+      "title": "Programming languages",
+      "description": "Mastery of several programming languages to build robust and performant applications."
+    },
+    "frontend": {
+      "title": "Front-end",
+      "description": "Creating modern and reactive user interfaces with the latest front-end technologies."
+    },
+    "backend": {
+      "title": "Back-end & Frameworks",
+      "description": "Building robust and scalable server architectures with modern frameworks."
+    },
+    "tools": {
+      "title": "Tools & Infrastructure",
+      "description": "Version control tools and Microsoft environments."
+    },
+    "database": {
+      "title": "Databases",
+      "description": "Managing and optimizing relational databases for performant applications."
+    }
+  },
+  "experience": {
+    "title": "Experience",
+    "axione": {
+      "period": "July – August 2024",
+      "address": "9 Bd Lucien Favre, 64000 Pau",
+      "description": "Development of the GDD application (Rights Management)",
+      "tech": "Oracle Apex, CSS, JavaScript, HTML"
+    },
+    "milestone": {
+      "period": "September 2025 – present",
+      "address": "45 Av du Président JF Kennedy, 64200 Biarritz",
+      "role": "Full Stack Developer",
+      "projectLabel": "Ongoing project: Book in Progress",
+      "viewProject": "View project"
+    }
+  },
+  "projects": {
+    "title": "Projects",
+    "bookInProgress": {
+      "name": "Book in Progress",
+      "description": "Web application currently under development at Groupe Milestone.",
+      "viewProject": "View project"
+    }
+  },
+  "contact": {
+    "title": "Contact me",
+    "intro": "A question? A project? Feel free to get in touch!",
+    "name": "Name",
+    "email": "Email",
+    "message": "Message",
+    "namePlaceholder": "Your name",
+    "emailPlaceholder": "your@email.com",
+    "messagePlaceholder": "Your message...",
+    "submit": "Send message"
+  },
+  "footer": {
+    "copyright": "© 2025 Erwan. All rights reserved."
+  }
+}

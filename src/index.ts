@@ -1,6 +1,9 @@
 import sgMail from '@sendgrid/mail';
-import { readFileSync } from 'fs';
+import { existsSync, readFileSync, statSync } from 'fs';
 import { join } from 'path';
+
+const projectRoot = join(import.meta.dir, '..');
+const distDir = join(projectRoot, 'dist');
 
 const SENDGRID_API_KEY = process.env.SENDGRID_API_KEY;
 const SENDGRID_TO_EMAIL = process.env.SENDGRID_TO_EMAIL || 'noreply@example.com';
@@ -8,9 +11,6 @@ const SENDGRID_TO_EMAIL = process.env.SENDGRID_TO_EMAIL || 'noreply@example.com'
 if (SENDGRID_API_KEY) {
   sgMail.setApiKey(SENDGRID_API_KEY);
 }
-
-// Lire le fichier HTML
-const indexHtml = readFileSync(join(import.meta.dir, 'index.html'), 'utf-8');
 
 const server = Bun.serve({
   port: 3000,
@@ -69,9 +69,38 @@ const server = Bun.serve({
       }
     }
 
-    // Route par défaut pour servir le HTML
+    const pathname = url.pathname === '/' ? '' : url.pathname;
+    const mimeTypes: Record<string, string> = {
+      jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', gif: 'image/gif', webp: 'image/webp',
+      svg: 'image/svg+xml', ico: 'image/x-icon', json: 'application/json', css: 'text/css', js: 'application/javascript',
+    };
+
+    // Fichiers statiques : dist (prioritaire), puis public/images, puis racine (locales, etc.)
+    if (pathname) {
+      const candidates: string[] = [];
+      if (existsSync(distDir)) {
+        candidates.push(join(distDir, pathname.replace(/^\//, '')));
+      }
+      if (pathname.startsWith('/images/')) {
+        candidates.push(join(projectRoot, 'public', pathname.slice(1)));
+      }
+      candidates.push(join(projectRoot, pathname.replace(/^\//, '')));
+
+      for (const filePath of candidates) {
+        if (existsSync(filePath) && !statSync(filePath).isDirectory()) {
+          const ext = pathname.split('.').pop()?.toLowerCase();
+          return new Response(Bun.file(filePath), {
+            headers: { 'Content-Type': mimeTypes[ext ?? ''] ?? 'application/octet-stream' },
+          });
+        }
+      }
+    }
+
+    // Page d'accueil : dist/index.html si build présent, sinon index.html source
     if (url.pathname === '/') {
-      return new Response(indexHtml, {
+      const htmlPath = existsSync(distDir) ? join(distDir, 'index.html') : join(import.meta.dir, 'index.html');
+      const html = readFileSync(htmlPath, 'utf-8');
+      return new Response(html, {
         headers: { 'Content-Type': 'text/html' },
       });
     }
